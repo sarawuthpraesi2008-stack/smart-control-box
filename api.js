@@ -220,15 +220,18 @@
       }
 
       const base = `https://${state.config.server}/external/api`;
-      const connRes = await fetchWithTimeout(`${base}/isHardwareConnected?token=${encodeURIComponent(state.config.token)}`);
+      const tok = encodeURIComponent(state.config.token);
+      const [connRes, getRes] = await Promise.all([
+        fetchWithTimeout(`${base}/isHardwareConnected?token=${tok}`),
+        fetchWithTimeout(
+          `${base}/get?token=${tok}&V0&V1&V2&V3&V5&V6&V7&V8&V9&V11&V12&V13&V18&V19&V20&V21&V22`
+        ).catch(() => null),
+      ]);
       state.isOnline = connRes.ok && Boolean(await connRes.json());
       state.lastSync = new Date();
 
       if (state.isOnline) {
-        const getRes = await fetchWithTimeout(
-          `${base}/get?token=${encodeURIComponent(state.config.token)}&V0&V1&V2&V3&V5&V6&V7&V8&V9&V11&V12&V13&V18&V19&V20&V21&V22`
-        );
-        if (getRes.ok) {
+        if (getRes && getRes.ok) {
           const d = await getRes.json();
           state.config.channels.forEach((ch) => {
             if (!ch.pending && d[ch.pin] !== undefined) ch.state = Number(d[ch.pin]) === 1;
