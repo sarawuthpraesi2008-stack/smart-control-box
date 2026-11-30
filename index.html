@@ -264,9 +264,9 @@
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #120E0C;
+      color: #09111f;
     }
-    .btn-primary:hover { background: #D68A5B; border-color: #D68A5B; color: #120E0C; }
+    .btn-primary:hover { background: #84b8ff; border-color: #84b8ff; color: #09111f; }
     [data-theme="light"] .btn-primary { color: #FFF; }
     [data-theme="light"] .btn-primary:hover { background: var(--accent-dim); color: #FFF; }
 
@@ -674,7 +674,7 @@
     .day-chip input:checked + span {
       background: var(--accent);
       border-color: var(--accent);
-      color: #120E0C;
+      color: #09111f;
     }
     [data-theme="light"] .day-chip input:checked + span { color: #FFF; }
 
@@ -850,6 +850,137 @@
       .ch-grid { grid-template-columns: 1fr; }
       .metric-inline { padding-right: 0; border-right: none; }
     }
+
+    :root, [data-theme="dark"] {
+      --bg:#0E0D0C; --surface:#161412; --surface-raised:#1D1A17;
+      --surface-muted:#12100E; --border:#2B2521; --border-strong:#3E352E;
+      --text:#EDE3DA; --text-secondary:#B6AAA0; --text-muted:#7C7168;
+      --accent:#C5794B; --accent-dim:#8C5130; --accent-soft:rgba(197,121,75,.14);
+      --ok:#2EB67D; --ok-soft:rgba(46,182,125,.12); --warn:#E09F3E;
+      --err:#E05252; --err-soft:rgba(224,82,82,.14);
+      --pcb-dot:rgba(197,121,75,.12); --grid-line:rgba(197,121,75,.05);
+      --lcd-bg:#100E0C; --lcd-val:#F0B68A; --lcd-lbl:#8A7E74;
+      --spark-color:#C5794B; --radius:12px; --radius-sm:8px;
+    }
+    [data-theme="light"] {
+      --bg:#eef3f9; --surface:#ffffff; --surface-raised:#f8fafd;
+      --surface-muted:#f1f5fa; --border:#dce5f0; --border-strong:#c4d2e2;
+      --text:#17263d; --text-secondary:#52657f; --text-muted:#788ba3;
+      --accent:#2563c9; --accent-dim:#1e56ad; --accent-soft:rgba(37,99,201,.09);
+      --ok:#159b70; --ok-soft:rgba(21,155,112,.1); --warn:#bd7b19;
+      --err:#d94d59; --err-soft:rgba(217,77,89,.1);
+      --pcb-dot:rgba(37,99,201,.08); --grid-line:rgba(56,217,245,.05);
+      --lcd-bg:#13243c; --lcd-val:#8fc5ff; --lcd-lbl:#9aabc0;
+      --spark-color:#69baff;
+    }
+    html,body { background-image:radial-gradient(var(--pcb-dot) 1px,transparent 1px); background-size:22px 22px; }
+    .container { max-width:1320px; padding-left:clamp(16px,3vw,32px); padding-right:clamp(16px,3vw,32px); }
+    .topbar-wrap { background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(16px); }
+    [data-theme="light"] .topbar-wrap {
+      background:linear-gradient(120deg, #103f9e 0%, #0d6eb8 58%, #14a6c2 100%);
+      border-bottom-color:rgba(255,255,255,.18); color:#f4f8ff;
+    }
+    .topbar { min-height:66px; height:auto; }
+    .brand-title { letter-spacing:.025em; font-size:14px; }
+    .status-readout,.icon-btn,.mode-btn { border-radius:8px; }
+    .btn-primary:hover { background:#D98E5F; border-color:#D98E5F; color:#120E0C; }
+    [data-theme="light"] .btn-primary:hover { background:var(--accent-dim); border-color:var(--accent-dim); color:#fff; }
+    .main { padding-top:22px; gap:18px; }
+    .dashboard-intro { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; padding:2px 0; }
+    .dashboard-intro h1 { margin:3px 0 0; font-size:clamp(22px,3vw,28px); line-height:1.2; letter-spacing:-.03em; }
+    .dashboard-intro p { margin:6px 0 0; color:var(--text-muted); font-size:12px; }
+    .eyebrow { color:var(--accent); font:600 10px var(--font-mono); letter-spacing:.14em; }
+
+    /* 2-TAB VIEW SWITCHER */
+    .view-tabs {
+      display:inline-flex; gap:4px; padding:4px;
+      border:1px solid var(--border); border-radius:10px;
+      background:var(--surface); align-self:flex-start;
+    }
+    .view-tab-btn {
+      height:34px; padding:0 14px; border-radius:7px;
+      font-size:12px; font-weight:600; color:var(--text-secondary);
+      display:inline-flex; align-items:center; gap:7px;
+      transition:background .15s ease, color .15s ease;
+    }
+    .view-tab-btn:hover { color:var(--text); background:var(--surface-muted); }
+    .view-tab-btn.is-active {
+      background:var(--accent); color:#120E0C;
+    }
+    [data-theme="light"] .view-tab-btn.is-active { color:#ffffff; }
+    .tab-count {
+      font-size:10px; padding:1px 6px; border-radius:99px;
+      background:rgba(0,0,0,0.22); color:inherit;
+    }
+    .view-pane { display:flex; flex-direction:column; gap:18px; }
+
+    .hw-pcb-bar { border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface-muted); padding:10px 14px; }
+    .master-bar,.panel,.ch-card,.test-bar { border-radius:12px; border-color:var(--border); box-shadow:0 8px 28px rgba(0,0,0,.10); }
+    .master-bar { padding:16px 18px; }
+    .metric-inline { border-right-color:var(--border); }
+    .section-head { margin-bottom:13px; }
+    .section-title { font-size:13px; font-weight:700; letter-spacing:-.01em; }
+    .section-meta,.kicker { letter-spacing:.06em; }
+    .ch-grid { gap:12px; }
+    .ch-card { background:linear-gradient(145deg,var(--surface-raised),var(--surface)); overflow:hidden; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .ch-card:hover { transform:translateY(-2px); border-color:var(--border-strong); box-shadow:0 12px 30px rgba(0,0,0,.16); }
+    .ch-body { padding:17px; }
+    .ch-foot { padding:11px 17px; background:var(--surface-muted); border-top:1px solid var(--border); }
+    .ch-num { color:var(--accent); font-weight:700; }
+    .ch-switch { transform:scale(1.04); }
+    .power-grid { gap:14px; }
+    .panel { padding:18px; }
+    .pzem-matrix { gap:9px; background:transparent; border:none; overflow:visible; }
+    .pzem-cell { border:1px solid var(--border); border-radius:9px; background-color:var(--lcd-bg); padding:13px; }
+    .pzem-val { font-size:clamp(17px,2vw,22px); }
+    .cost-num { font-size:30px; letter-spacing:-.04em; }
+    .load-gauge-track,.smoke-track { border-radius:99px; overflow:hidden; }
+    .load-gauge-fill,.smoke-fill { border-radius:99px; }
+    .btn,.ch-sched-btn,.select { border-radius:8px; }
+    .btn { min-height:34px; padding:0 12px; }
+    .table-wrap { border:1px solid var(--border); border-radius:9px; overflow:auto; }
+    table { border-collapse:collapse; }
+    th { background:var(--surface-muted); }
+    td,th { padding:11px 13px; }
+    .log-panel { padding:18px; }
+    .alert-safety,.alert-offline { border-radius:10px; }
+    .modal-card { border-radius:14px; }
+    button { transition:filter .15s ease,transform .15s ease; }
+    button:active { transform:translateY(1px); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    @media (max-width:760px) {
+      .container { padding-left:14px; padding-right:14px; }
+      .topbar { min-height:60px; gap:8px; }
+      .brand-sub,.brand-sep { display:none; }
+      .brand-title { font-size:11px; }
+      .top-actions { gap:4px; }
+      .status-readout { padding:0 7px; font-size:9px; }
+      .mode-btn { padding:0 7px; font-size:9px; }
+      .main { padding-top:16px; gap:15px; }
+      .dashboard-intro { align-items:flex-start; }
+      .view-tabs { width:100%; display:grid; grid-template-columns:1fr 1fr; }
+      .view-tab-btn { justify-content:center; }
+      .master-bar { align-items:flex-start; }
+      .master-left { gap:12px; }
+      .metric-inline { padding-right:12px; }
+      .master-btns { width:100%; display:flex; flex-wrap:wrap; }
+      .master-btns .btn { flex:1; }
+      .panel { padding:14px; }
+      .section-head { align-items:flex-start; }
+      .pzem-matrix { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .log-head { align-items:flex-start; gap:12px; flex-direction:column; }
+      .log-controls { width:100%; }
+      .log-controls .select { flex:1; min-width:0; }
+    }
+    @media (max-width:420px) {
+      .status-readout { display:none; }
+      .dashboard-intro h1 { font-size:22px; }
+      .master-left { width:100%; justify-content:space-between; }
+      .thresh-val { font-size:11px; }
+      .pzem-val { font-size:17px; }
+      .ch-name { font-size:12px; }
+      .test-btns { gap:6px; }
+    }
   </style>
 </head>
 <body>
@@ -891,6 +1022,27 @@
 
   <main class="container main">
 
+
+    <section class="dashboard-intro" aria-label="Dashboard overview">
+      <div>
+        <div class="eyebrow">POWER MANAGEMENT / CONTROL CENTER</div>
+        <h1>ภาพรวมระบบควบคุมไฟฟ้า</h1>
+        <p>ตรวจสอบสถานะรีเลย์ พลังงาน และความปลอดภัยจากจุดเดียว</p>
+      </div>
+      <div class="section-meta mono">SYSTEM CONSOLE&nbsp; / &nbsp;ESP32</div>
+    </section>
+
+    <!-- VIEW TABS: SEPARATES CONTROL+MONITOR FROM LOGS+HISTORY -->
+    <div class="view-tabs" role="tablist" aria-label="มุมมองหน้าจอ">
+      <button id="tabBtnControl" data-view="control" data-testid="tab-control" type="button" role="tab" aria-selected="true" class="view-tab-btn is-active">
+        ควบคุม &amp; มิเตอร์ไฟ
+      </button>
+      <button id="tabBtnLogs" data-view="logs" data-testid="tab-logs" type="button" role="tab" aria-selected="false" class="view-tab-btn">
+        ประวัติ &amp; บิลค่าไฟ <span id="tabLogCount" class="tab-count mono">0</span>
+      </button>
+    </div>
+
+    <div id="viewControl" class="view-pane">
     <!-- PCB HARDWARE TELEMETRY STRIP -->
     <div class="hw-pcb-bar mono">
       <div class="hw-pin-list">
@@ -1066,6 +1218,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div id="viewLogs" class="view-pane hidden">
     <!-- 03: ACTIVITY LOG -->
     <section id="secActivityLog" class="panel log-panel">
       <div class="log-head">
@@ -1100,6 +1255,8 @@
         </table>
       </div>
     </section>
+
+    </div>
 
     <footer class="safety-footer mono">
       SMART CONTROL BOX PRO (V0–V22) · PZEM-004T และ MQ-2 เป็นระบบเฝ้าระวังเสริม ไม่ใช่ตัวแทนเบรกเกอร์มาตรฐานหรืออุปกรณ์ดับเพลิงที่ได้รับรอง
@@ -1264,8 +1421,8 @@
     </div>
   </div>
 
-  <script src="core.js?v=26"></script>
-  <script src="api.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="core.js?v=29"></script>
+  <script src="api.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
