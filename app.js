@@ -190,7 +190,7 @@
     $('lblLoadPct').textContent = `${loadPct}% (${c.toFixed(2)} / ${maxAmp.toFixed(1)}A)`;
     const loadFill = $('loadGaugeFill');
     loadFill.style.width = `${loadPct}%`;
-    loadFill.style.background = loadPct >= 100 ? '#E05252' : loadPct >= 75 ? '#E09F3E' : '#C5794B';
+    loadFill.style.background = loadPct >= 100 ? 'var(--err)' : loadPct >= 75 ? 'var(--warn)' : 'var(--accent)';
 
     const hist = state.powerHistory.length ? state.powerHistory : [Math.round(p)];
     const maxW = Math.max(100, ...hist);
@@ -267,7 +267,26 @@
     }).join('');
   }
 
+  let activeView = 'control';
+
+  function setActiveView(view) {
+    activeView = view === 'logs' ? 'logs' : 'control';
+    const isLogs = activeView === 'logs';
+    if ($('viewControl')) $('viewControl').classList.toggle('hidden', isLogs);
+    if ($('viewLogs')) $('viewLogs').classList.toggle('hidden', !isLogs);
+    if ($('tabBtnControl')) {
+      $('tabBtnControl').classList.toggle('is-active', !isLogs);
+      $('tabBtnControl').setAttribute('aria-selected', String(!isLogs));
+    }
+    if ($('tabBtnLogs')) {
+      $('tabBtnLogs').classList.toggle('is-active', isLogs);
+      $('tabBtnLogs').setAttribute('aria-selected', String(isLogs));
+    }
+    if (isLogs) renderLogs();
+  }
+
   function renderLogs() {
+    if ($('tabLogCount')) $('tabLogCount').textContent = String(state.logs.length);
     const filter = $('logFilter').value;
     const list = state.logs.filter((l) => filter === 'ALL' || String(l.source || '').includes(filter));
     const tbody = $('logTableBody');
@@ -353,6 +372,12 @@
   SCB.renderBillingTable = renderBillingTable;
 
   function bindEvents() {
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.onclick = () => {
+        playSound('click');
+        setActiveView(btn.dataset.view);
+      };
+    });
     if ($('btnToggleTheme')) {
       $('btnToggleTheme').onclick = () => {
         currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
